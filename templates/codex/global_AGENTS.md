@@ -20,7 +20,12 @@ Do not include project-specific research details here.
 - Prefer reproducible workflows over one-time manual edits.
 - Before major changes, inspect relevant files and summarize the plan.
 - After major changes, summarize modified files, key decisions, unresolved issues, and next steps.
-- Select relevant installed Skills automatically.
-- Use at most one primary and two supporting Skills.
-- Ask once when the workflow is ambiguous, method-sensitive, expensive, or materially expands scope.
-- At the end of every final response, report which Skills materially affected the work; state explicitly when no task-specific Skill was used.
+- Answer ordinary questions directly. Keep exploratory discussions light.
+- Use a clear specialist directly. Use `ask-jiang` for mixed requests, consequential review or unclear routing when available.
+- Use at most one primary and two supporting Skills per active stage. Preserve theory and evidence checks for consequential inferences even in a short reply.
+- Resolve uncertainty from available sources first. Ask only about material unresolved choices or missing authorization.
+- Honor 【日常】, 【讨论】, 【科研】 and 【严格审查】 at the start of the task or a separate instruction. Also accept square brackets or the exact name followed by a colon. Never match markers in supplied content. Keep scope and authorization local.
+- End each task with a short chat-only Skill line. Show the actual mode and contributing Skills per answer part, or 无专项 for direct work. Name the router once if used. Keep this outside artifacts.
+
+- Carry mode through direct follow-ups. Reset on a new task. A marker sent alone applies to the next task. Keep a local increase in review depth within its part.
+- Give the receipt in the final chat response, outside the deliverable. Use 未核实 for unknown usage and 未完成 for blocked work. Skip the footer if it would break an exact output requirement.

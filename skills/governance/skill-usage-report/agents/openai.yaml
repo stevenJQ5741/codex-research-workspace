@@ -1,7 +1,7 @@
 interface:
   display_name: "Skill Usage Report"
-  short_description: "Report skills used and workflow revision signals"
-  default_prompt: "Use $skill-usage-report to report which skills affected this task."
+  short_description: "Summarize actual Skill use by answer part in one line"
+  default_prompt: "Use $skill-usage-report to finish with a brief record of the mode and actual Skills for each answer part."
 
 policy:
   allow_implicit_invocation: true

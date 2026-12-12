@@ -5,10 +5,20 @@ description: Map consequential scientific claims to observations, calculations, 
 
 # Claim Evidence Audit
 
+## Review depth
+
+For bounded research check the stated evidence and justified wording.
+For a strict verdict trace the decisive observation or original passage,
+check applicability and the strongest competing explanation, and give the
+missing discriminator if the evidence cannot resolve them. Report the exact
+gap even in a one-sentence answer.
+
 ## Procedure
 
-1. Freeze the artifact version and extract claims that affect novelty,
-   mechanism, causality, or the main conclusion.
+1. For a standalone scientific verdict, apply the theory stage. Otherwise
+   reuse only a current, scope-matched review. Freeze the artifact version
+   and extract claims that affect novelty, mechanism, causality or the
+   main conclusion.
 2. Classify each claim as direct observation, derived calculation,
    model-dependent estimate, literature-supported interpretation, hypothesis, or
    speculation.
@@ -19,7 +29,9 @@ description: Map consequential scientific claims to observations, calculations, 
 5. Match wording strength to support; distinguish association, mechanism, and
    causal validation.
 6. Revise wording, add a limitation, request validation, or remove the claim.
-   Preserve unresolved gaps in the ledger.
+   Preserve unresolved gaps in the ledger. For a short answer, give the
+   verdict and decisive evidence or missing comparison first. Keep internal
+   labels out of reader-facing prose.
 
 ## Stop conditions
 

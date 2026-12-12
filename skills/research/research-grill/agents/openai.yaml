@@ -1,6 +1,6 @@
 interface:
   display_name: "Research Grill"
-  short_description: "Clarify research tasks using evidence-first questions"
+  short_description: "Challenge ideas, assess progress and plan testable experiments"
   default_prompt: "Use $research-grill to clarify this research task."
 
 policy:

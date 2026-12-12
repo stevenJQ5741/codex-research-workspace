@@ -1,11 +1,14 @@
 ---
 name: dsc-analysis
-description: Analyze DSC data with explicit cycle selection, preprocessing assumptions, transition tables, cautious thermal interpretation, and manuscript-ready wording. Use for DSC curves, Tg, Tc, Tm, crystallization, broad endotherms, softening, or partial-melting discussion.
+description: Analyze DSC measurements, cycles, transition temperatures and peak assignments. Use for processing or interpreting actual curves. Skip general definitions, pure redrawing and translation.
 ---
 
 # DSC Analysis
 
 ## Procedure
+
+For a new peak assignment or mechanism, apply the theory stage before
+interpretation. A bounded extraction from a specified cycle can remain scoped.
 
 1. Read `docs/rules/dsc_analysis_rules.md`,
    `docs/rules/data_management_rules.md`, and an applicable project brief only

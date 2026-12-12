@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted
+Accepted. In the V0.3 preview, [ADR 0005](0005-workflow-modes.md) refines
+points 5 and 6 and replaces point 7. In V0.3.1 [ADR 0006](0006-mode-markers-and-receipts.md)
+restores point 7 with a compact format. The original decision is retained below.
 
 ## Context
 

@@ -7,6 +7,9 @@ description: Analyze heat transfer, reheating, moving heat sources, feed-rate ef
 
 ## Procedure
 
+For model choice, changed conditions or consequential inference, apply the
+theory stage before calculation. Keep a bounded numerical check within scope.
+
 1. Read `docs/rules/heat_transfer_rules.md`,
    `docs/rules/data_management_rules.md`, and only the applicable project brief.
 2. Confirm geometry, boundaries, initial conditions, time or speed, thermal

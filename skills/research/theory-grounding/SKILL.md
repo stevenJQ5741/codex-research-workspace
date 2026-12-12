@@ -1,6 +1,6 @@
 ---
 name: theory-grounding
-description: Check theory applicability for scientific explanations, material or model changes, experiment plans, mechanisms, novelty claims and explicit theory requests. Reuse a reviewed Theory Context only after checking the current task. Skip bounded language and formatting work.
+description: Check theory applicability before scientific inference, material or model changes, experiment plans, mechanism or novelty claims and explicit theory requests. Skip definitions, open brainstorming without a verdict, pure translation and formatting.
 ---
 
 # Theory Grounding — B Final Acceptance Candidate
@@ -10,6 +10,12 @@ description: Check theory applicability for scientific explanations, material or
 This Skill performs the **theory stage** before consequential scientific inference. It retrieves candidates and checks their original sources, assumptions, applicability, alternatives and limitations. It is not a literature survey, data-analysis engine or final manuscript claim audit. A `candidate` card is never verified scientific evidence merely because it matched a query.
 
 ## Route before loading knowledge
+
+Use the original request. Workflow depth is independent of S0/S1/S2.
+Open brainstorming without a scientific verdict can stay exploratory.
+Apply the full checks to any actual inference or design within a mixed request.
+Return only the relevant conclusion, basis and gaps to the reader unless the
+review record is requested. Keep G1–G5 details available for dependent work.
 
 1. **Codex first reads the entire user request as actions.** Separate the user's requested actions from scientific terms inside material being translated or edited. Identify all language transformations, scientific calculations, model choice/applicability, mechanism or causal explanation, experiment design, evidence appraisal and claim review. Assess material, model, process, boundary, parameter and evidence changes as `yes`, `no` or `unknown`. If any consequential action or change is unclear, record uncertainty; do not guess it is routine. Produce the structured intent contract below before calling the deterministic router.
 2. The router checks the exact query hash and the structured assessment, then applies conservative action-level guards only to **instruction segments**, not the supplied text being translated or edited. Quotation marks are not required to identify supplied content. A broad `routine`, `analysis` or `manuscript` tag, or `--requires-theory no`, cannot suppress detected scientific risk. Mixed editing and recalculation are scientific tasks. If an intent is missing or invalid, only a clearly bounded transformation may fall back to S0; other tasks go to S2 with uncertainty reported. A pure-transform assessment with a new instruction after supplied content goes to S2 for review. The guard still cannot understand every language expression or correct every wrong agent assessment.
@@ -43,7 +49,7 @@ Invalidate a context when material/model/boundary conditions or parameter defini
 
 Keep at most one primary and two supporting Skills **in each stage**. `ask-jiang` routes the task; this preflight produces a compact Theory Context and then releases its working context. `research-grill` resolves consequential missing inputs. `analysis-feedback-loop`, `heat-transfer-analysis` and `dsc-analysis` execute quantitative or experimental analysis in the next stage. `claim-evidence-audit` checks actual final claims, and `handoff` records scoped state. Do not keep all these Skills resident together.
 
-Return task/scope, selected IDs and statuses, sources actually checked, G1-G5 applicability matrix, alternatives, missing parameters, limitations and a status of `applicable`, `conditional`, `unresolved` or `blocked`. Never infer `applicable` from keyword retrieval. Label hypothetical brainstorming and its test plan distinctly from a validated conclusion.
+Keep the task/scope, selected IDs and statuses, sources actually checked, G1-G5 applicability matrix, alternatives, missing parameters, limitations and a status of `applicable`, `conditional`, `unresolved` or `blocked` in the theory handoff. Supply the full record for a requested audit. Never infer `applicable` from keyword retrieval. Label hypothetical brainstorming and its test plan distinctly from a validated conclusion.
 
 ## Stop conditions
 

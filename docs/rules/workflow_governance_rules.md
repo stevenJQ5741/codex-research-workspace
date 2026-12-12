@@ -7,11 +7,37 @@ duplicating active policy.
 
 ## Context loading
 
-1. Read `AGENTS.md`, `README.md`, and `PLANS.md` first.
+1. Start with `AGENTS.md`. Read the matrix for selection and the plan for
+   continuation. Read both for repository maintenance.
 2. Load only files required by the current task.
 3. Prefer current sources and durable decisions over historical summaries.
 4. Use targeted search before opening broad folders or large artifacts.
 5. Do not repeat full rules in responses or session summaries.
+
+For routine execution feedback, report the result, decisive issue, and artifact
+location with enough detail for the requested decision. Preserve scientific
+conditions, uncertainty, exceptions, and evidence locations. Follow requested
+report depth. Reuse a verified script where it fits the current inputs.
+
+Known-format run logs may be read through a deterministic summary with source
+locations after the full output is saved. For unittest output, the repository
+helper is `scripts/utils/summarize_run_output.py`. Check its status and coverage;
+read the original when the summary is incomplete or diagnosis needs context.
+For test acceptance, provide the required minimum via --min-tests. A zero-test
+success is reported as insufficient_tests; skipped tests are reported separately
+as passed_with_skips. Use the preview's versioned policy to check expected test
+modules when validating a distributed version.
+Keep the original user request for theory-intent binding, and use original
+scientific data and source passages for evidence-dependent decisions.
+
+Shared repository resources use an explicit repository argument, otherwise the
+CODEX_RESEARCH_WORKSPACE_ROOT environment variable. The standalone resolver in
+`skills/research/manuscript-review/scripts/resolve_workspace.py` also detects its
+own repository ancestors when unconfigured. Installed manuscript Skills carry
+that resolver. An invalid configured root is reported, with no silent fallback
+to another checkout. Read the returned resource paths before using shared rules
+or log tools from another project. Set environment values only within the scope
+authorized by the current task.
 
 ## Content boundaries
 
@@ -35,9 +61,12 @@ Each Skill must contain:
 5. `agents/openai.yaml` with current interface metadata and
    `allow_implicit_invocation: true`
 
-Use one primary and no more than two supporting Skills. Automatic invocation does
-not grant authority for destructive, external, sensitive, commit, push, or remote
-branch actions.
+Follow ADR 0005 as amended by ADR 0006. Use at most one primary and two
+supporting Skills per active stage. Ordinary questions need no specialist.
+Finish every task with the short actual-use record. Reporting and routing occur
+outside the specialist budget. Keep each part's evidence and edit permissions
+separate. Discovery gives no authority for destructive, external, sensitive,
+commit, push or remote branch actions.
 
 ## Validation and installation
 

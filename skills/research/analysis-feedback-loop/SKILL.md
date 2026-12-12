@@ -5,7 +5,21 @@ description: Run reproducible experimental or model analysis with provenance, fo
 
 # Analysis Feedback Loop
 
+## Depth
+
+Research mode checks source mapping, units and reproducibility. Strict
+review additionally recomputes the decisive result independently or checks a
+limiting case, tests the most influential assumption where relevant and gives
+the discrepancy with its location. Identify missing data rather than claiming
+an independent check. For inspection-only work leave files untouched.
+
 ## Procedure
+
+For scientific recalculation, changed assumptions, experiment design or model
+interpretation, use the theory stage before relying on a result. Keep fixed
+arithmetic, literal replotting and trace checks within their stated scope.
+Generate only requested or necessary outputs. Do not require a baseline from
+a prior project for a new analysis. Use a known limit or independent check.
 
 1. Read `docs/rules/data_management_rules.md` and only the applicable scientific
    rule or project brief.
@@ -13,10 +27,18 @@ description: Run reproducible experimental or model analysis with provenance, fo
    values, expected output, and protected raw files.
 3. Classify preprocessing, constants, formulas, normalization, sign conventions,
    fits, and substitutions by evidence source.
-4. Reproduce a recorded baseline value or calculation before extending the
-   analysis.
+4. For an extension, reproduce a recorded baseline value or calculation.
 5. Implement rerunnable code with deterministic outputs and preserved
    intermediate audit values.
+   Reuse suitable verified scripts. For long unittest output, save the complete
+   combined log and process return code, then use
+   `scripts/utils/summarize_run_output.py` from the supplied repository root or
+   CODEX_RESEARCH_WORKSPACE_ROOT. Validate the shared resource location using the
+   repository's `skills/research/manuscript-review/scripts/resolve_workspace.py`.
+   Run `--help` for its input contract. Use the reported source lines to inspect
+   failures; read the full log for unknown, truncated, or inconsistent results.
+   The original scientific inputs and audit values remain the evidence for
+   numerical and model decisions.
 6. Check dimensions, conversions, signs, mappings, repeated constants, solver
    targets, fit degrees of freedom, ranges, trends, and sensitivity.
 7. Generate figures and tables from verified machine-readable results and

@@ -2,6 +2,14 @@
 
 ## Active objective
 
+V0.3.2 retains explicit Chinese mode markers and a brief
+Skill record after each task. Evaluate marker recognition, scope boundaries,
+unnecessary escalation and missed or overstated Skill use separately. Preserve
+existing manuscript and evidence checks. Compare approved real excerpts in independent
+sessions. Track incorrect changes, missed claims, useful suggestions accepted,
+time and measured tokens where available. Automatic discovery and quality gains
+are separate questions. Validate live routing separately from installation.
+
 Evaluate the existing research workflow on real tasks while keeping the
 repository compact, non-duplicative, and stable across computers.
 
@@ -26,13 +34,13 @@ repository compact, non-duplicative, and stable across computers.
   page chrome, Office Math, visible language, and image resolution.
 - Deterministic routing fixtures and image-quality coverage tests are present;
   fixture success is not the independent 30-task field trial or source review.
-- Project-local discovery has a non-overwriting setup/check helper; operation
+- Project discovery supports checked managed updates, backups and rollback. Operation
   on a second physical computer and actual implicit activation remain unverified.
 - Half-year branch maintenance now has a deterministic dry-run gate that treats
   unknown activity as protected and cannot delete remote branches.
 - The native release path passed repeat-render validation on one real 8-page
   DOCX and one real 23-slide PPTX without modifying either source.
-- The candidate workspace is published on the default branch
+- V0.3.2 uses the existing default branch
   `agent/upload-theory-grounding-candidate-20261014`; the previous default
   `agent/20260818-2121-presentation-qa-invariants` remains preserved and
   `snapshot/2026-H1` is published as an annotated checkpoint.
@@ -46,8 +54,9 @@ repository compact, non-duplicative, and stable across computers.
 
 - [ ] Evaluate automatic routing on real manuscript, analysis, Japanese-email,
       presentation, and Office-release tasks.
-- [ ] Review Skill usage receipts after several sessions for false positives,
-      missed triggers, or unnecessary multi-Skill loading.
+- [ ] Review user-reported scope mistakes on mixed tasks. Reproduce each one
+      with a minimal synthetic example before adjusting routing. Track wrong
+      mode, incorrect part boundary and inaccurate receipt independently.
 - [ ] Test clone, pull, Skill installation, and discovery on another computer.
 - [ ] Re-run native Office smoke tests after material Office, Windows, or Codex
       runtime changes.

@@ -111,11 +111,13 @@ policy.
 
 ### Skill usage receipt
 
-A compact final-response record naming the Skills that materially affected the task, their roles, and any evidence-based revision signal.
+A brief chat line after every task naming each answer part's effective mode
+and contributing Skills. Mark direct work explicitly and keep intended work
+out of the record. The heading represents reporting itself.
 
 ### Invocation gate
 
-The rule that allows a clearly matched Skill to proceed automatically but requires one confirmation when the workflow is ambiguous, method-sensitive, expensive, or materially expands scope.
+A clearly matched, authorized task proceeds. Resolve uncertainty from available evidence first. Clarify only a remaining material choice or missing authorization.
 
 ### Managed Skill copy
 

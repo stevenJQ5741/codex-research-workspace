@@ -5,11 +5,24 @@ description: Orchestrate an evidence-led research manuscript from source invento
 
 # Manuscript Pipeline
 
+## Staging
+
+Act as coordinator for the requested deliverable. Start with its sources
+and locks. Use theory review for substantive inference before analysis,
+then pass verified results to claim review and drafting. Activate each
+downstream specialist only at its stage. Retain source locations and
+unresolved evidence in author notes. Reopen only the affected checks when
+a value, assumption or interpretation changes.
+
 ## Procedure
 
 1. Read `docs/rules/manuscript_writing_rules.md`,
    `docs/rules/data_management_rules.md`, and only the applicable project brief or
    scientific rule.
+   Resolve these paths against the canonical repository. When using an installed
+   copy outside that repository, use the supplied repository location or
+   CODEX_RESEARCH_WORKSPACE_ROOT; if it is
+   unavailable, identify the missing rules before claiming to have applied them.
 2. Define the target artifact, audience, language, required sections, protected
    content, source files, and missing inputs.
 3. Inventory raw observations, processed results, calculations, literature,
@@ -20,7 +33,9 @@ description: Orchestrate an evidence-led research manuscript from source invento
 6. Use `claim-evidence-audit` for central novelty, mechanism, or conclusion
    claims before final prose.
 7. Draft in dependency order: methods and verified results, discussion,
-   introduction, conclusion, then abstract. Keep unresolved work visible.
+   introduction, conclusion, then abstract. Apply the shared academic-expression
+   principles during drafting, using the target language and any author sample.
+   Keep unresolved work visible.
 8. Cross-check repeated values, terminology, captions, tables, figures, and
    conclusions. Use `manuscript-review` for the complete draft and `artifact-qa`
    for generic rendered QA.

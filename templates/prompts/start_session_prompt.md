@@ -1,22 +1,12 @@
 # Start Session Prompt
 
-Use this at the beginning of a Codex session.
-
 ```text
-Please read only:
-
-- AGENTS.md
-- README.md
-- PLANS.md
-
-Do not read all files under docs/rules/.
-
-After reading the three files, summarize briefly:
-
-1. repository purpose
-2. active tasks
-3. core rules
-4. which additional rule files are relevant to my next task
-
-Do not modify files yet. Wait for my instruction.
+Start with AGENTS.md. For project continuation, use the current PLANS.md.
+For repository maintenance also read README.md. Use the current request to
+choose the smallest sufficient workflow. When a specialist is clear, read
+only its instructions and required sources. Use ask-jiang for mixed tasks,
+strict review or unclear boundaries. Honor explicit mode markers. Keep routine
+answers direct and include a compact Skill record even for direct work.
+If this is only a session orientation, summarize the active objective and
+the next unresolved decision without editing files.
 ```

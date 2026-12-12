@@ -1,0 +1,25 @@
+{
+  "local": [
+    "analysis-feedback-loop",
+    "artifact-qa",
+    "ask-jiang",
+    "claim-evidence-audit",
+    "dsc-analysis",
+    "handoff",
+    "heat-transfer-analysis",
+    "japanese-email",
+    "manuscript-pipeline",
+    "manuscript-review",
+    "office-native-release",
+    "presentation-review",
+    "research-brief-editor",
+    "research-grill",
+    "shared-language",
+    "skill-usage-report",
+    "theory-grounding"
+  ],
+  "external": [
+    "documents:documents",
+    "skill-creator"
+  ]
+}

@@ -8,7 +8,9 @@ description: Draft or revise concise, natural, and appropriately polite Japanese
 ## Procedure
 
 1. Read `docs/rules/japanese_email_rules.md`.
-2. Identify recipient relationship, purpose, required action, deadline,
+2. Treat names in templates as examples. Use confirmed identities for the
+   current sender and recipient, or omit them or use placeholders.
+   Identify recipient relationship, purpose, required action, deadline,
    attachments, and facts that must not change.
 3. Draft with a purpose-first structure, short sentences, restrained keigo, and
    only necessary context.

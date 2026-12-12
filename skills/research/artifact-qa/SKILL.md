@@ -5,6 +5,13 @@ description: Verify figures, tables, spreadsheets, DOCX, and PDF artifacts struc
 
 # Artifact QA
 
+## Review depth
+
+Check the requested properties in research mode. For a strict audit compare
+every targeted invariant to the authoritative baseline, include precise defect
+locations, and verify visual changes at final size if visual QA is in scope.
+Distinguish uninspected properties from passed checks. Respect read-only scope.
+
 ## Procedure
 
 1. Identify the exact candidate artifact, authoritative sources, expected format,
@@ -21,7 +28,8 @@ description: Verify figures, tables, spreadsheets, DOCX, and PDF artifacts struc
 5. Check that figures and tables remain legible and evidence-safe at final size.
    Prefer structural, numerical, or geometry checks over repeated image review
    when they prove the same invariant more directly.
-6. Correct material defects and repeat all invalidated checks.
+6. For inspection only, report material defects without changing the source.
+   When edits are authorized, correct defects and repeat invalidated checks.
 7. Hand a declared final native DOCX/PPTX and PDF pair to
    `office-native-release`.
 

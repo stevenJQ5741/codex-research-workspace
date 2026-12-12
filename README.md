@@ -1,5 +1,33 @@
 # Codex Research Workspace
 
+V0.3.2 keeps four opening markers and short per-answer Skill records.
+Strict review adds action-specific checks within the same scope. The revision
+checker flags scientific changes and the receipt checks registered names.
+Use `【日常】`, `【讨论】`, `【科研】` or `【严格审查】` at the start of a task.
+Selections are optional. For a mixed answer mark each separate instruction
+on its own line if helpful. See [routing](skills/router/ask-jiang/SKILL.md),
+[the planner](skills/router/ask-jiang/references/planning.md) and
+[the receipt](skills/governance/skill-usage-report/SKILL.md).
+Open this repository as the project or install managed user copies. For
+cross-project use, merge the routing and receipt preferences from
+[the global template](templates/codex/global_AGENTS.md) into your own
+global instructions. Preserve existing preferences. Supply the checkout path
+for shared resources. The installer only manages Skills.
+
+This version embeds academic-expression guidance in manuscript
+drafting and revision, a bundled text-change checker in `manuscript-review`, and
+known-format log summaries in the existing analysis steps. The Skill inventory
+and task entrypoints remain the 17 listed below. Changed-block reports need
+scientific review; the log helper currently recognizes one unittest run.
+For installed Skills, supply the repository location or use
+CODEX_RESEARCH_WORKSPACE_ROOT. The bundled manuscript-review resolver checks shared
+resources. Protected text uses fixed paragraph slots, including whitespace; a
+structural paragraph-count change requests identity review. Check local discovery in a fresh session.
+Evaluate scientific editing quality separately on authorized manuscripts.
+Revision reports prioritize changes to negation and scope words. Log summaries
+require at least one test by default and distinguish skipped and insufficient
+tests. Distribution validation checks its versioned minimum and expected modules.
+
 This repository stores durable research context, reusable workflows, professional
 rules, decisions, scripts, and templates so Codex work can continue reliably
 across computers.
@@ -26,14 +54,9 @@ names, experimental parameters, private identifiers, or project-specific history
 
 ## Start a session
 
-```powershell
-git pull
-powershell -ExecutionPolicy Bypass -File scripts/install_skills.ps1
-codex
-```
-
-Read `AGENTS.md`, `README.md`, and `PLANS.md`, then load only the files needed for
-the task. Push only after explicit approval.
+Start with `AGENTS.md`. Use this matrix if selection is unclear. Read `PLANS.md`
+when continuing the project. Read both for repository maintenance. No update,
+installation, submission or remote operation is implied by opening a session.
 
 ## Skill responsibility matrix
 
@@ -55,10 +78,13 @@ the task. Push only after explicit approval.
 | `office-native-release` | native Word/PowerPoint export and pair QA | final declared Office releases only |
 | `japanese-email` | concise Japanese email drafting | email only |
 | `handoff` | continuation record | records state; does not redo the task |
-| `skill-usage-report` | disclose actual Skill use | reporting only |
+| `skill-usage-report` | brief record after each task, by answer part for mixed work | actual contributions only, outside deliverables |
 
-Use at most one primary and two supporting Skills. Precise triggers live in each
-`SKILL.md` frontmatter.
+Count one primary and at most two supports per active stage. Ordinary conversation
+needs none. Discussion uses at most one relevant specialist. Research work uses
+the smallest applicable combination. Strict review verifies consequential claims
+in dependency order. A mode never broadens the requested deliverable. See
+[the mode and reporting decision](docs/adr/0006-mode-markers-and-receipts.md).
 
 ## Rules and project briefs
 
@@ -76,10 +102,13 @@ current state developed but are not active policy unless an ADR says so.
 
 ## Installation and validation
 
-The repository `skills/` tree is authoritative. Install managed copies with:
+The repository `skills/` tree is authoritative. Preview the changes first.
+PowerShell delegates to Python 3.9+ (use -PythonExe for a known interpreter).
+For an authorized installation omit -UpdatePreview. Use an isolated destination
+for testing.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/install_skills.ps1
+powershell -ExecutionPolicy Bypass -File scripts/install_skills.ps1 -UpdatePreview
 ```
 
 For repository-local discovery, preview and then create missing links or copies:
@@ -89,9 +118,11 @@ python scripts/sync_project_skills.py
 python scripts/sync_project_skills.py --apply
 ```
 
-Local `.agents/skills/` entries are generated and Git-ignored. The helper does
-not replace stale or unmanaged entries; inspect conflicts before resolving them.
-See `docs/rules/skill_discovery.md` for copied-directory and cross-machine limits.
+Project entries and their sibling backup history are generated and Git-ignored.
+Use `--update-preview` for a read-only managed update plan. Authorized updates
+use `--update-managed`. Use `--rollback` to recover the previous complete set.
+Inspect conflicts first. See [installation rules](docs/rules/skill_discovery.md)
+for backup scope, limitations, dependencies and copy ownership.
 Global installed copies and project-local links with the same names can appear
 twice in a selector; both must be synchronized to the same canonical source.
 

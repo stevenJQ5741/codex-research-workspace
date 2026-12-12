@@ -224,6 +224,7 @@ desktop.ini
 
 # Generated local discovery entries; the canonical sources are in skills/.
 /.agents/skills/
+/.agents/.skills-history/
 
 # Credentials and secrets
 *.key
