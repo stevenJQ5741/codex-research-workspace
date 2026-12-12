@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the current committed branch and make it GitHub's default branch.
+"""Publish one reviewed version under the JST time of its first GitHub push.
 
 Without --apply, validate and print a plan only. This tool never commits, force
 pushes, deletes branches, changes credentials, or changes global proxy settings.
@@ -11,6 +11,9 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
+import time
 
 
 def proxy_environment():
@@ -33,77 +36,169 @@ def proxy_environment():
 def run(command, root, env, check=True):
     result = subprocess.run(command, cwd=root, env=env, text=True,
                             encoding="utf-8", errors="replace",
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
     if check and result.returncode:
         raise RuntimeError(f"{command[0]} failed (exit {result.returncode}): {result.stderr.strip()}")
     return result.stdout.strip() if check else result
 
 
+JST = timezone(timedelta(hours=9))
+STAGING = re.compile(r"agent/staging-([a-z0-9]+(?:[.-][a-z0-9]+)*)")
+
+
+def require(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+
+def pushed_at(events, activities, ref, base, head):
+    """Match the push itself. A ref creation, commit date or unrelated push is insufficient."""
+    dates = []
+    for e in events:
+        if e.get("type") != "PushEvent":
+            continue
+        p = e.get("payload", {})
+        if p.get("ref") == ref and p.get("before") == base and p.get("head") == head:
+            dates.append(e["created_at"])
+    for a in activities:
+        if (a.get("activity_type") == "push" and a.get("ref") == ref
+                and a.get("before") == base and a.get("after") == head):
+            dates.append(a["timestamp"])
+    if not dates:
+        return None
+    parsed = [datetime.fromisoformat(d.replace("Z", "+00:00")) for d in dates]
+    require(all(t.tzinfo for t in parsed), "GitHub push time lacks a time zone.")
+    require(len({t.astimezone(JST).strftime("%Y%m%d-%H%M") for t in parsed}) == 1,
+            "Conflicting GitHub push times. Inspect staging without promotion.")
+    return min(parsed).astimezone(JST)
+
+
+def publish(git, api, *, apply=False, resume=False, retries=6):
+    """Use a newly reserved ref. No overwrite, force push, ref deletion or local-time fallback."""
+    require(not git("status", "--porcelain", "--untracked-files=normal"), "Dirty working tree.")
+    stage = git("symbolic-ref", "--quiet", "--short", "HEAD")
+    match = STAGING.fullmatch(stage)
+    require(match and len(stage) <= 120, "Use a fresh agent/staging-<topic> branch.")
+    topic = match[1]
+    sha = git("rev-parse", "--verify", "HEAD")
+    url = git("remote", "get-url", "origin")
+    require(url == git("remote", "get-url", "--push", "origin"), "Unexpected push destination.")
+    remote = re.fullmatch(r"(?:https://github\.com/|git@github\.com:)([\w.-]+/[\w.-]+?)(?:\.git)?", url)
+    require(remote, "Expected a GitHub origin without embedded credentials.")
+    path = "repos/" + remote[1]
+    info = api(path)
+    require(info["full_name"].lower() == remote[1].lower(), "Repository mismatch.")
+    old = info["default_branch"]
+    require(old and stage != old, "Cannot publish onto the default branch.")
+    ref = "refs/heads/" + stage
+
+    def heads():
+        return {r.removeprefix("refs/heads/"): h for h, r in
+                (line.split("\t") for line in git("ls-remote", "--heads", "origin").splitlines())}
+
+    before = heads()
+    base = before.get(old)
+    require(base and base != sha and git("merge-base", base, sha) == base,
+            "Release must contain the current default and a new commit.")
+    if resume:
+        require(before.get(stage) == sha, "Only resume the matching staged release.")
+    else:
+        require(stage not in before, "Remote branch already exists. Inspect before resuming.")
+    print(json.dumps(dict(repository=remote[1], staging=stage, previous=old, base=base,
+                          release=sha, apply=apply, resume=resume)), flush=True)
+    if not apply:
+        return
+
+    def verify_base(snapshot):
+        require(snapshot.get(old) == base and api(path)["default_branch"] == old,
+                "Original default advanced or changed. Stop and inspect.")
+        require(git("rev-parse", "--verify", "HEAD") == sha and
+                git("symbolic-ref", "--quiet", "--short", "HEAD") == stage,
+                "Local branch or commit changed.")
+
+    if not resume:
+        verify_base(heads())
+        # Create-only API refuses a name taken since preflight. The following
+        # ordinary push generates a distinct server push event for this version.
+        api(path + "/git/refs", "POST", ref=ref, sha=base)
+        print("Reserved", ref, base, flush=True)
+        now = heads()
+        verify_base(now)
+        require(now.get(stage) == base, "Staging changed before push.")
+        git("push", url, sha + ":" + ref)
+        print("Pushed", ref, sha, flush=True)
+    now = heads()
+    verify_base(now)
+    require(now.get(stage) == sha, "Staging tip differs from the release.")
+    for attempt in range(retries):
+        stamp = pushed_at(api(path + "/events?per_page=100"),
+                          api(path + "/activity?per_page=100"), ref, base, sha)
+        if stamp is not None:
+            break
+        if attempt + 1 < retries:
+            time.sleep(3)
+    require(stamp, "No verified GitHub push time. Keep staging. Check --resume later.")
+    final = "agent/" + stamp.strftime("%Y%m%d-%H%M") + "-" + topic
+    print("Verified GitHub push JST", stamp.isoformat(), "target", final, flush=True)
+    now = heads()
+    verify_base(now)
+    require(now.get(stage) == sha and final not in now and not git("branch", "--list", final),
+            "Branch name collision or staged tip changed.")
+    renamed = api(path + "/branches/" + quote(stage, safe="") + "/rename", "POST", new_name=final)
+    require(renamed["name"] == final and renamed["commit"]["sha"] == sha, "Rename mismatch.")
+    print("Renamed", final, flush=True)
+    for attempt in range(retries):
+        now = heads()
+        if now.get(final) == sha and stage not in now:
+            break
+        time.sleep(2)
+    verify_base(now)
+    require(now.get(final) == sha and stage not in now, "Renamed branch unverified.")
+    require(api(path + "/commits/" + sha)["sha"] == sha, "Published commit unavailable.")
+    verify_base(heads())
+    api(path, "PATCH", default_branch=final)
+    post = heads()
+    require(api(path)["default_branch"] == final and post.get(old) == base
+            and post.get(final) == sha, "Post-publication verification failed.")
+    print("Remote default verified", final, sha, flush=True)
+    git("fetch", "origin", "refs/heads/" + final + ":refs/remotes/origin/" + final)
+    require(git("rev-parse", "--verify", "HEAD") == sha and
+            git("symbolic-ref", "--quiet", "--short", "HEAD") == stage,
+            "Local branch moved. Repair tracking separately.")
+    git("branch", "-m", final)
+    git("branch", "--set-upstream-to=origin/" + final, final)
+    git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/" + final)
+    require(git("rev-parse", "--verify", "origin/HEAD") == sha and
+            git("symbolic-ref", "refs/remotes/origin/HEAD") == "refs/remotes/origin/" + final,
+            "Local origin/HEAD verification failed.")
+    print(json.dumps(dict(branch=final, previous=old, previous_commit=base,
+                          commit=sha, push_jst=stamp.isoformat(), verified=True)), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apply", action="store_true", help="push and set the published branch as default")
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
-                        help="repository root, normally inferred from script location")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--apply", action="store_true", help="Publish the reviewed staging branch")
+    parser.add_argument("--resume", action="store_true", help="Inspect an already pushed staging tip")
     args = parser.parse_args()
+    env = dict(proxy_environment(), GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1")
     root = args.root.resolve()
-    env = proxy_environment()
-    env["GIT_TERMINAL_PROMPT"] = "0"
-    env["GH_PROMPT_DISABLED"] = "1"
-    git = lambda *a: run(["git", *a], root, env)
-    gh = lambda *a: run(["gh", *a], root, env)
-    if git("status", "--porcelain", "--untracked-files=normal"):
-        raise RuntimeError("Worktree or index is not clean. Review and commit intended changes first.")
-    branch = git("symbolic-ref", "--quiet", "--short", "HEAD")
-    head = git("rev-parse", "--verify", "HEAD")
-    url = git("remote", "get-url", "origin")
-    if not re.match(r"(?i)^https://github\.com/", url) and not re.match(r"(?i)^git@github\.com:", url):
-        raise RuntimeError("origin must point to github.com.")
-    repo = json.loads(gh("repo", "view", url, "--json", "nameWithOwner"))["nameWithOwner"]
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
-        raise RuntimeError("GitHub repository name is invalid.")
-    info = json.loads(gh("api", f"repos/{repo}"))
-    previous = info["default_branch"]
-    if not previous:
-        raise RuntimeError("Cannot determine the current GitHub default branch.")
 
-    def remote_sha(name):
-        value = git("ls-remote", "--heads", "origin", "refs/heads/" + name)
-        return value.split()[0] if value else None
+    def git(*cmd):
+        return run(["git", *cmd], root, env)
 
-    previous_sha = remote_sha(previous)
-    if not previous_sha:
-        raise RuntimeError("Cannot determine the default branch tip.")
-    ancestor = run(["git", "merge-base", "--is-ancestor", previous_sha, head], root, env, check=False)
-    if ancestor.returncode:
-        raise RuntimeError("The current commit does not contain the remote default, or its history is unavailable locally. Fetch and review before publishing.")
-    target_before = remote_sha(branch)
-    print(json.dumps({"repository": repo, "branch": branch, "commit": head,
-                      "current_default": previous, "current_default_commit": previous_sha,
-                      "remote_branch_commit": target_before, "apply": args.apply}, indent=2))
-    if not args.apply:
-        print("Preview only; use --apply after review to push and update the default.")
-        return
-    if remote_sha(previous) != previous_sha or remote_sha(branch) != target_before:
-        raise RuntimeError("Remote branch changed during preflight; review and retry.")
-    git("push", "origin", f"HEAD:refs/heads/{branch}")
-    if remote_sha(branch) != head:
-        raise RuntimeError("Push completed, but the remote branch tip differs from the intended commit.")
-    current = json.loads(gh("api", f"repos/{repo}"))["default_branch"]
-    if current != previous:
-        raise RuntimeError("GitHub default changed during publication; inspect it before promotion.")
-    if previous != branch:
-        if remote_sha(previous) != previous_sha:
-            raise RuntimeError("Previous default advanced during publication; inspect it before promotion.")
-        gh("api", "--method", "PATCH", f"repos/{repo}", "-f", "default_branch=" + branch)
-    if json.loads(gh("api", f"repos/{repo}"))["default_branch"] != branch or remote_sha(branch) != head:
-        raise RuntimeError("Post-publication verification failed; inspect GitHub before retrying.")
-    git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/" + branch)
-    print("Published and verified GitHub default:", branch, head)
+    def api(path, method="GET", **fields):
+        cmd = ["gh", "api", "--method", method, path]
+        for k, v in fields.items():
+            cmd.extend(["-f", k + "=" + v])
+        return json.loads(run(cmd, root, env))
+
+    publish(git, api, apply=args.apply, resume=args.resume)
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, RuntimeError, json.JSONDecodeError) as exc:
-        print("Publication stopped:", exc, file=sys.stderr)
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+        print("Publication stopped. Verify last confirmed state before retrying.", exc, file=sys.stderr)
         sys.exit(1)

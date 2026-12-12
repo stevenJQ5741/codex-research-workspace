@@ -16,7 +16,8 @@
     "research-grill",
     "shared-language",
     "skill-usage-report",
-    "theory-grounding"
+    "theory-grounding",
+    "workspace-maintenance"
   ],
   "external": [
     "documents:documents",

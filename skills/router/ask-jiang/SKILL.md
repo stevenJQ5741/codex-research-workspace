@@ -76,7 +76,11 @@ A later basic question can return to daily mode.
    verification notes outside polished prose. Use `artifact-qa` for requested
    general checks, `office-native-release` for a declared final native pair.
    Sending, submission and publication require separate authorization.
-5. Leave routing after selection. One primary and at most two supports per
+5. Route maintenance of this research workspace, Skill installation checks and
+   version uploads to `workspace-maintenance`. Use `publish` for a GitHub
+   publication, `maintenance` for administration. A question about versions
+   is read-only. Keep manuscript submission and Office export separate.
+6. Leave routing after selection. One primary and at most two supports per
    active stage. Pass forward relevant source locations, checked values,
    assumptions, unresolved issues and locks. Read only the next needed Skill.
    Give the result first. Finish each task with one brief Skill line in chat.

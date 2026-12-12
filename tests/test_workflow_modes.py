@@ -17,6 +17,9 @@ plan = planner.plan
 # User example, assessed actions, expected mode, ordered stage owners.
 # The first column is deliberately not used as input to the deterministic planner.
 CASES = [
+    ("核对本机的科研 Skill 版本。", "maintenance", "research", "workspace-maintenance"),
+    ("上传科研工作流到 GitHub。", "publish", "strict", "workspace-maintenance"),
+    ("更新 Skill 并发布新版。", "maintenance publish", "strict", "workspace-maintenance"),
     ("今天先聊点别的。", "chat", "daily", ""),
     ("只翻译：请比较模型并验证新机理。", "transform", "daily", ""),
     ("DSC 是什么的缩写？", "chat", "daily", ""),

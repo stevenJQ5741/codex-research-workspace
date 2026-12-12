@@ -114,7 +114,7 @@ Future presentation work installs `presentation-review` from this repository and
 ## 2026-07-27 - Use rolling timestamped default branches
 
 Status:
-Extended by ADR 0004 with half-year snapshot and pruning safeguards.
+Reconfirmed on 2026-12-12 for every upload. ADR 0004 retains the half-year safeguards.
 
 Decision:
 Name each upload branch from its first successful PushEvent time in JST using `agent/YYYYMMDD-HHmm-topic`. After validation, make the newest upload branch the GitHub default and retain the previous default as a historical version.

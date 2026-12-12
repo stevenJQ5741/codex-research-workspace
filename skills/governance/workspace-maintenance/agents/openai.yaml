@@ -1,0 +1,7 @@
+interface:
+  display_name: "Research Workspace Maintenance"
+  short_description: "Manage research Skill installs and GitHub versions"
+  default_prompt: "Use $workspace-maintenance to verify the installed research Skills or prepare a timestamped GitHub publication."
+
+policy:
+  allow_implicit_invocation: true

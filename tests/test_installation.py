@@ -110,7 +110,7 @@ class Installation(unittest.TestCase):
         self.deploy("update-managed")
         self.assertEqual(other.read_bytes(), b"private")
 
-    def test_global_requires_all_17_and_refuses_unmarked_collision(self):
+    def test_global_requires_all_registered_and_refuses_unmarked_collision(self):
         with self.assertRaises((ValueError, FileNotFoundError)):
             m.deploy(self.root, self.base / "no-install", "update-managed", global_install=True)
         dest = self.base / "installed"
@@ -129,7 +129,7 @@ class Installation(unittest.TestCase):
         snap = m.fingerprint(dest)
         result = m.deploy(ROOT, dest, "update-managed", global_install=True)
         self.assertTrue(result["complete"])
-        self.assertEqual(len(result["entries"]), 17)
+        self.assertEqual(len(result["entries"]), len(m.inventory(ROOT, True)))
         self.assertTrue(m.deploy(ROOT, dest, "rollback", global_install=True)["verified"])
         self.assertEqual(snap, m.fingerprint(dest))
 

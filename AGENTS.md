@@ -84,7 +84,9 @@ commits, pushes, remote branch changes, or sensitive-data handling.
 
 - Treat the repository `skills/` tree as authoritative; install managed copies
   with `scripts/install_skills.ps1`.
-- Follow the rolling-default and half-year branch policy in
+- Use [workspace-maintenance](skills/governance/workspace-maintenance/SKILL.md)
+  for this workspace. Publish each version on a fresh branch. Never push
+  a version to the existing default. Follow the JST naming policy in
   `docs/adr/0004-maintenance-boundaries-and-branch-retention.md`.
 - Record branch dry-runs and approved actions in
   `notes/branch_maintenance/branch_pruning_log.md`.

@@ -90,8 +90,8 @@ def inventory(root, global_install):
     if global_install or (root / "AGENTS.md").is_file() and (directory / "router").exists():
         manifest = directory / "governance/skill-usage-report/references/inventory.json"
         names = json.loads(manifest.read_bytes())["local"]
-        if len(result) != 17 or sorted(result) != sorted(names):
-            raise ValueError("Expected all 17 registered Skill sources")
+        if not isinstance(names, list) or not names or sorted(result) != sorted(names):
+            raise ValueError("Expected the complete registered Skill set")
         for name, folder in result.items():
             if not (folder / "agents/openai.yaml").is_file():
                 raise ValueError("Missing interface for " + name)

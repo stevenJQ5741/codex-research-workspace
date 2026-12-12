@@ -72,3 +72,12 @@ the GitHub branch rename. `branch_pruning_dry_run.ps1` now fetches with
 - The previous default and all historical branches remain preserved.
 - The current default, `origin/HEAD`, snapshot tag, and all four branch tips
   were verified after promotion.
+
+## 2026-12-12 - Restore distinct release branches
+
+The upload preceding V0.3.2 is available as agent/20261028-1340-publication-workflow
+at 563f227. The default branch carrying ede2ebe was renamed to
+agent/20261212-2355-research-workflow-v0.3.2. Both names use the corresponding
+GitHub push times in JST. The other five branch tips were unchanged.
+No historical branch was deleted or force-pushed. This was a publication
+repair, outside the half-year pruning cycle.

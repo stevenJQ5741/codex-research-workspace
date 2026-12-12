@@ -58,6 +58,7 @@ request for depth. A short answer can still follow a strict route.
 | wording, review, paper, submission | Edit a manuscript passage, review an existing draft, produce a paper from sources, assess submission readiness |
 | terms, slides, brief | Reconcile terms across artifacts, presentation work, short research brief |
 | qa, release | General artifact QA, explicitly declared final Word/PowerPoint and PDF pair |
+| maintenance, publish | Research workspace installation or version checks, authorized GitHub publication. These actions give no permission to modify a remote. |
 | handoff, usage | Continuation record, separately requested detailed usage audit |
 
 Use `review --mode strict` for a strict check limited to matching table

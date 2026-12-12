@@ -30,8 +30,8 @@ LEVELS = {
     "daily": "chat transform email usage",
     "discussion": "idea challenge",
     "research": ("assumptions progress experiment theory uncertain model analysis calculate "
-                 "dsc heat wording review paper terms slides brief qa handoff"),
-    "strict": "mechanism claim novelty submission release",
+                 "dsc heat wording review paper terms slides brief qa handoff maintenance"),
+    "strict": "mechanism claim novelty submission release publish",
 }
 DEPTH = {action: level for level, actions in LEVELS.items() for action in actions.split()}
 THEORY = frozenset(
@@ -54,6 +54,8 @@ OUTPUTS = {
 
 # These are proposed checks. The execution record is maintained separately.
 STRICT_CHECKS = (
+    ({"publish"}, ["check_authority_and_fresh_branch", "verify_server_push_time_and_jst_name",
+                   "verify_previous_tip_default_and_tracking"]),
     ({"review", "paper", "submission", "wording", "terms"},
      ["trace_in_scope_items_to_source", "cross_check_group_unit_and_locks", "locate_discrepancies"]),
     ({"analysis", "calculate", "dsc", "heat"},
@@ -141,6 +143,8 @@ def plan(actions, mode="auto"):
         add("qa", "artifact-qa")
     if "release" in requested:
         add("release", "office-native-release")
+    if requested & {"maintenance", "publish"}:
+        add("maintenance", "workspace-maintenance")
     for action, owner in OUTPUTS.items():
         if action in requested:
             add(action, owner)

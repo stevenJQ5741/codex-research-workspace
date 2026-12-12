@@ -1,6 +1,7 @@
 # Codex Research Workspace
 
-V0.3.2 keeps four opening markers and short per-answer Skill records.
+V0.3.3 adds [workspace maintenance](skills/governance/workspace-maintenance/SKILL.md)
+for installation checks and separate timestamped GitHub versions. It keeps four opening markers and short per-answer Skill records.
 Strict review adds action-specific checks within the same scope. The revision
 checker flags scientific changes and the receipt checks registered names.
 Use `【日常】`, `【讨论】`, `【科研】` or `【严格审查】` at the start of a task.
@@ -17,7 +18,7 @@ for shared resources. The installer only manages Skills.
 This version embeds academic-expression guidance in manuscript
 drafting and revision, a bundled text-change checker in `manuscript-review`, and
 known-format log summaries in the existing analysis steps. The Skill inventory
-and task entrypoints remain the 17 listed below. Changed-block reports need
+and task entrypoints include the 18 listed below. Changed-block reports need
 scientific review; the log helper currently recognizes one unittest run.
 For installed Skills, supply the repository location or use
 CODEX_RESEARCH_WORKSPACE_ROOT. The bundled manuscript-review resolver checks shared
@@ -62,6 +63,7 @@ installation, submission or remote operation is implied by opening a session.
 
 | Skill | Primary responsibility | Boundary |
 | --- | --- | --- |
+| `workspace-maintenance` | research Skill installation, synchronization and version publication | excludes other repositories and Office export |
 | `ask-jiang` | select the smallest workflow | routes; does not resolve research assumptions |
 | `theory-grounding` | route S0/S1/S2 and check candidate theory applicability | theory stage; does not certify sources or replace domain analysis |
 | `research-grill` | resolve consequential ambiguity | clarifies; does not choose the Skill stack |
@@ -136,19 +138,20 @@ The installer refuses to replace an unmarked personal Skill. After Skill changes
 
 ## Branch maintenance
 
-After explicit authorization, commit the validated intended changes and publish
-the current branch as the GitHub default:
+Use a fresh local branch `agent/staging-<topic>` based on the verified
+remote default for each authorized version. Commit only the reviewed changes.
+With Git, authenticated GitHub CLI, repository admin rights and Python 3.9+,
+preview the publication first. Run the second command only with authorization.
 
 ```powershell
-python scripts/publish_default_branch.py
-python scripts/publish_default_branch.py --apply
+python -B scripts/publish_default_branch.py
+python -B scripts/publish_default_branch.py --apply
 ```
 
-The first command is read-only; the second pushes without force and verifies the
-remote default. It requires Git, authenticated GitHub CLI with repository admin
-access, and Python 3.9+. Direct pushes to other branches do not trigger this
-workflow. On Windows, the helper can use an enabled, simple loopback system proxy
-for its own process; it does not install or change proxy settings.
+The publisher obtains the first successful push time from GitHub, renames
+the new branch to `agent/YYYYMMDD-HHmm-topic` in JST and promotes it after
+verification. Existing published branches remain at their original commits.
+See [publication and recovery](skills/governance/workspace-maintenance/references/publication.md).
 
 Branch retention, half-year snapshot tags, deletion eligibility, and post-delete checks
 are governed by

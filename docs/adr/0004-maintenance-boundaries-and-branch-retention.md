@@ -74,24 +74,28 @@ default branches without a long-term pruning standard.
 
 ### Rolling-default publication
 
-1. Every explicitly authorized version publication must leave its published
-   commit on the GitHub default branch so a fresh clone gets that version.
-   Continue using the current default for ordinary sequential publications; a
-   new publication branch may be promoted when it contains the current default.
-   Reconcile unrelated or behind branches before promotion.
-2. Validate the intended state, commit it with explicit authorization, then use
-   `scripts/publish_default_branch.py` to preview and `--apply` to push, verify,
-   and, when needed, promote the current branch. Preserve the previous branch;
-   never force-push or delete it as part of publication.
-3. Verify the remote branch tip, GitHub default and local `origin/HEAD`.
-   An interrupted or failed promotion must be reported, never called complete.
-4. Direct pushes outside this workflow do not automatically promote a non-default
-   branch. Agents carrying out a publication must use this workflow.
-5. Keep candidate and incomplete validation status explicit; being the default
-   branch is a deployment choice, not scientific or release certification.
-6. Use pull requests only when review or comparison is requested.
-7. Publish the applicable half-year annotated snapshot tag when the maintenance
-   cycle is approved for GitHub publication.
+Confirmed again by the user on 2026-12-12. The 2026-07-27 decision applies
+to all new version uploads, including sequential updates. This supersedes
+the October exception for reusing the default branch.
+
+1. Preserve the previous default and its tip. Start a new local staging
+   branch for each authorized upload and review its changes. A release
+   must contain the current remote default and at least one new commit.
+2. Use `scripts/publish_default_branch.py` for preflight and, after explicit
+   authorization, `--apply`. Reserve a new ref at the base. Push reviewed
+   changes only there. Never force push or delete published branches.
+3. Name the branch `agent/YYYYMMDD-HHmm-topic` from the first successful
+   GitHub PushEvent on that ref, converted to Japan Standard Time (UTC+09).
+   The equivalent server push activity must match the ref and both commits.
+   If evidence is missing or ambiguous, preserve staging and stop promotion.
+4. Check the new tip, former default and name availability before switching.
+   Verify the GitHub default, remote tips and local `origin/HEAD` afterward.
+   Report any interrupted operation and its last confirmed state.
+5. Retain authorization boundaries and incomplete scientific validation
+   status. Changes to user-confirmed publishing rules, source protection or
+   mandatory use records require explicit user direction. Preserve the
+   half-year safeguards above. No automatic pruning or tag publication.
+   Use a pull request only for requested review or comparison.
 
 ## Consequences
 

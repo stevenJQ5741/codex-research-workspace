@@ -42,7 +42,7 @@ is the user Skill directory. Prefer a separate explicit test destination.
 The old global source-only marker has no historic hash. The preview flags
 such entries as migrate_legacy. Compare local edits before migration.
 Unmarked global collisions block deployment. The full global inventory must
-match all 17 registered names. Both entrypoints require Python 3.9+.
+match every local name in the versioned Skill inventory. Both entrypoints require Python 3.9+.
 
 ## Switching and recovery
 

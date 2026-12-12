@@ -2,7 +2,7 @@
 
 ## Active objective
 
-V0.3.2 retains explicit Chinese mode markers and a brief
+V0.3.3 retains explicit Chinese mode markers and a brief
 Skill record after each task. Evaluate marker recognition, scope boundaries,
 unnecessary escalation and missed or overstated Skill use separately. Preserve
 existing manuscript and evidence checks. Compare approved real excerpts in independent
@@ -17,8 +17,8 @@ repository compact, non-duplicative, and stable across computers.
 
 - The repository uses a compact root entrypoint, reusable professional rules,
   project briefs, canonical terminology, ADRs, and one canonical Skill tree.
-- The B theory layer is locally integrated as a 17th canonical Skill;
-  its three cards remain candidate knowledge, and automatic routing has not
+- The B theory layer remains integrated in the 18-Skill inventory.
+  Its three cards remain candidate knowledge, and automatic routing has not
   passed a live Codex research-task trial.
 - Skill responsibilities were consolidated in August 2026 without adding a
   parallel version tree.
@@ -40,10 +40,9 @@ repository compact, non-duplicative, and stable across computers.
   unknown activity as protected and cannot delete remote branches.
 - The native release path passed repeat-render validation on one real 8-page
   DOCX and one real 23-slide PPTX without modifying either source.
-- V0.3.2 uses the existing default branch
-  `agent/upload-theory-grounding-candidate-20261014`; the previous default
-  `agent/20260818-2121-presentation-qa-invariants` remains preserved and
-  `snapshot/2026-H1` is published as an annotated checkpoint.
+- V0.3.3 restores one branch per authorized version, timed by the first
+  server-side push in JST. The previous default is retained. Check live
+  refs and ADR 0004 at each publication. The 2026 H1 snapshot is unchanged.
 
 ## Immediate tasks
 

@@ -20,6 +20,7 @@ Do not include project-specific research details here.
 - Prefer reproducible workflows over one-time manual edits.
 - Before major changes, inspect relevant files and summarize the plan.
 - After major changes, summarize modified files, key decisions, unresolved issues, and next steps.
+- Use workspace-maintenance for this research workspace’s Skill deployment and GitHub publication. Preserve older branches. Every authorized upload needs a fresh branch named from its first GitHub push in JST.
 - Answer ordinary questions directly. Keep exploratory discussions light.
 - Use a clear specialist directly. Use `ask-jiang` for mixed requests, consequential review or unclear routing when available.
 - Use at most one primary and two supporting Skills per active stage. Preserve theory and evidence checks for consequential inferences even in a short reply.
